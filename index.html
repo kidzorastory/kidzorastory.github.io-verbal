@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9eaf2"><title>Kidzora — Learning Kindness</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body><div class="app">
+<header class="topbar"><img class="logo" alt="kidzora - learning kindness" src="assets/images/logo.png"><div class="headright"><span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b1a0e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.6" fill="#2b1a0e"/><rect x="17" y="14" width="4" height="7" rx="1.6" fill="#2b1a0e"/></svg><span data-i18n="hdr">Cerita audio</span></span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div></header>
+
+<div class="herowrap"><img class="hero" alt="Ilustrasi Kidzora dengan rubah, landak, dan burung hantu" src="assets/images/hero.png"></div>
+<div class="content">
+<section class="story-activity" id="aktivitas">
+  <div class="activity-kicker" data-i18n="kicker">Ayo belajar bersama Fox</div>
+  <h2 class="activity-title" data-i18n="actTitle">Apa yang sebaiknya Fox lakukan?</h2>
+  <p class="activity-intro" data-i18n="actIntro">Dengarkan narator, simak pilihan Fox, lalu pilih tindakan yang tepat.</p>
+
+  <div class="voice-card narrator">
+    <div class="voice-head"><span class="voice-icon">🎙️</span><span data-i18n="narHead">Narator bercerita</span></div>
+    <p id="narratorText" data-i18n="narText">Pagi yang cerah, Fox berangkat ke sekolah dengan semangat. Sesampainya Fox ke sekolah, Fox bertemu dengan Landak. Fox ingin sekali menyapanya, tetapi kira-kira apa yang harus Fox katakan kepada Landak? Yup, bantu Fox memilih perkataan yang benar.</p>
+    <div class="voice-action">
+      <button class="voice-play" id="playNarrator" type="button">▶ Dengarkan narator</button>
+      <span class="voice-status" id="narratorStatus">Siap didengarkan</span>
+    </div>
+  </div>
+
+  <div class="voice-card fox">
+    <div class="voice-head"><span class="voice-icon">🦉</span><span data-i18n="foxHead">Owl berbicara</span></div>
+    <p id="foxText" data-i18n="foxText">“Jika kamu menjadi Fox, maka apa yang akan kamu lakukan?”</p>
+    <div class="voice-action">
+      <button class="voice-play" id="playFox" type="button">▶ Dengarkan Owl</button>
+      <span class="voice-status" id="foxStatus">Siap didengarkan</span>
+    </div>
+  </div>
+
+  <div class="choice-heading" data-i18n="choiceHead">Pilih tindakan Fox:</div>
+  <div class="choice-list">
+    <button class="choice-btn" type="button" data-choice="leave">
+      <span class="choice-num">1</span><span class="choice-text" data-i18n="ch2">Ikut menertawakan landak.</span><span class="choice-emoji" aria-hidden="true">😭</span>
+    </button>
+    <button class="choice-btn" type="button" data-choice="help">
+      <span class="choice-num">2</span><span class="choice-text" data-i18n="ch1">Meminta maaf kepada landak dan mengajaknya bermain.</span><span class="choice-emoji" aria-hidden="true">😀</span>
+    </button>
+  </div>
+  <div class="feedback" id="choiceFeedback" aria-live="polite"></div>
+  <div class="activity-footer">
+    <span class="activity-hint" data-i18n="hint">Suara narator dan Owl diputar bergantian agar tidak bertumpuk.</span>
+    <button class="reset-choice" id="resetChoice" type="button" data-i18n="reset">↻ Ulangi</button>
+  </div>
+</section>
+
+</div>
+<div id="sfxHost" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:220px;height:220px;overflow:hidden"><div id="ytCorrect"></div><div id="ytWrong"></div></div>
+<audio id="narratorAudio" preload="none"></audio>
+</div>
+
+<script src="js/app.js"></script>
+</body></html>
